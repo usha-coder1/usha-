@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width",
+initial-scale="1.0">
+    <title>Calculator</title>
+<style>
+    body{
+        margin:0;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        min-height:100vh;
+        background:#f0f0f0;
+        font-family:arial,sans-serif;
+    }
+    .calc{
+        background:#fff;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:O 4px 10px rgba(0,0,0,0.1);
+    }
+    #display{
+        width:100%;
+        height:60px;
+        font: size 24px;
+        text-align:right;
+        padding:10px;
+        margin-bottom:10px;
+        border:1px solid #ddd;
+        box-sizing:border-box;
+    }
+    .buttons{
+        display:grid;
+        grid-template-columns:repeat(4,70px);
+        gap:10px;
+    }
+    button{
+        height:60px;
+        font-size:18px;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        background:#f9f9f9;
+        transition:background 0.2s;
+    }
+    button:hover{
+        background:#e0e0e0;
+    }
+    button:active{
+        background:d0d0d0;
+    }
+    .op{
+        background:#ff9500;
+        color:wgite;
+    }
+    .op:hover{
+        background:#e68a00;
+    }
+    .clear{
+        background:#ff3b30;
+        color:white;
+    }
+    .clear:hover{
+        background:#e62e24;
+    }
+    .equals{
+        grid-column:spam 2;
+        background: #34c759;
+        color:white;
+    }
+    .equals:hover{
+        background: #2eb04b;
+    }
+</style>
+</head>
+<body>
+    <div class="calc">
+    <input type="text" id="display" readonly value="0">
+    <div class="buttons">
+        <button class="clear" onclick="clr()">C</button>
+        <button onclick="del()"></button>
+        <button class="op" onclick="app('/')">/</button>
+        <button class="op" onclick="app('*')">*</button>
+
+        <button onclick="app('7')">7</button>
+        <button onclick="app('8')">8</button>
+        <button onclick="app('9')">9</button>
+        <button class="op" onclick="app('-')">-</button>
+
+        <button onclick="app('4')">4</button>
+        <button onclick="app('5')">5</button>
+        <button onclick="app('6')">6</button>
+        <button class="op" onclick="calc('+')">+</button>
+
+        <button onclick="app('1')">1</button>
+        <button onclick="app('2')">2</button>
+        <button onclick="app('3')">3</button>
+        <button class="equals" onclick="cals()">=</button>
+
+        <button onclick="app('0')"
+        style="grid-column:span 2,">0</button>
+        <button onclick="app('.')">.</button>
+    </div>
+    </div>
+    <script>
+        let d =document.getelementbyid('display');
+        function app(v){
+            d.value =d.value==='0'? v: d.value + v;
+        }
+        function clr(){
+            d.value='0';
+        }
+        function del(){
+            d.value=d.value.length>1 ? d.value.slice(0,1):'0';
+        }
+        function calc(){
+            try{
+                d.value =eval(d.value) || '0';
+            }catch{
+                d.value ='error';
+            }
+        }
+    </script>
+</body>
+</html>
